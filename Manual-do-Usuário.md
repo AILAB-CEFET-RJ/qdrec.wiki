@@ -55,3 +55,7 @@ Registra uma entrada de entidade no banco de dados recebendo um JSON:
 `/execute/`
 
 Recebe um arquivo .csv e processa usando o algoritmo de identificação de entidades para pessoas e popula o banco de dados com as entidades encontradas, retornando como resposta o total de entidades salvas no banco de dados.
+
+`/execute/regex`
+
+Recebe um arquivo .csv e processa usando o algoritmo de identificação de entidades para url, e-mail, CPF e CNPJ, populando o banco de dados com as entidades encontradas, retornando como resposta o total de entidades salvas no banco de dados.
