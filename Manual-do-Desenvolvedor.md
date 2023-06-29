@@ -18,3 +18,6 @@ Para instalar as bibliotecas usadas no projeto execute o comando `pipenv install
 
 Após o banco de dados estar disponível, execute o comando `uvicorn main:app --reload` dentro do ambiente virutal para iniciar o servidor da API.
 
+## Busca de Entidades (Pessoas)
+
+Foi utilizado um algoritmo de aprendizado de máquina para buscar entidades dentro do texto da entrada do Diário Oficial, esse algoritmo utiliza modelos disponibilizados em: [https://github.com/neuralmind-ai/portuguese-bert](https://github.com/neuralmind-ai/portuguese-bert). Para a execução da busca de entidades o projeto realiza o download desses modelos.
