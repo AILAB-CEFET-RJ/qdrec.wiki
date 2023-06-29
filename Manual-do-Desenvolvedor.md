@@ -1,5 +1,3 @@
-# Manual do Desenvolvedor
-
 ## Requisitos
 
 * Docker
