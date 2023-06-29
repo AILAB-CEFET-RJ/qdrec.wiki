@@ -1,1 +1,57 @@
-# Manual do Usuário
+## Como utilizar
+
+Esse projeto é uma API que possui rotas para a manipulação de dados dentro de um banco de dados que armazena metadados da entrada do Diário Oficial, de entidades encontradas e de vetores de recomendação extraídos dessa entrada.
+
+## Rotas
+
+### GET
+`/excerpt_metadata/`
+
+Retorna uma lista de metadados das entradas do Diário Oficial registradas no banco de dados.
+
+`/excerpt_metadata/{excerpt_id}`
+
+Retorna uma entrada metadados do Diário Oficial registrada no banco de dados com id = excerpt_id.
+
+`/entities/`
+
+Retorna uma lista de entidades encontradas nas entradas do Diário Oficial.
+
+`/entities/{excerpt_id}`
+
+Retorna uma lista de entidades encontradas na entrada do Diário Oficial com id = excerpt_id.
+
+`/vectors/{excerpt_id}`
+
+Retorna uma lista de vetores de recomendação encontrados na entrada do Diário Oficial com id = excerpt_id.
+
+### POST
+`/excerpt_metadata/`
+
+Registra uma entrada de metadados de uma entrada do Diário Oficial no banco de dados recebendo um JSON:
+``` 
+{
+    "excerpt_id": "123"
+    "uf": "RJ"
+    "cidade": "Rio de Janeiro"
+    "tema": "Diário Oficial"
+    "data": "2023-01-01"
+}
+```
+
+`/entities/`
+
+Registra uma entrada de entidade no banco de dados recebendo um JSON:
+``` 
+{
+    "excerpt_id": "123"
+    "content": "A"
+    "entity_type": "PESSOA"
+    "start_offset": 0
+    "end_offset": 1
+}
+```
+
+`/execute/`
+
+Recebe um arquivo .csv e processa usando o algoritmo de identificação de entidades para pessoas e popula o banco de dados com as entidades encontradas, retornando como resposta o total de entidades salvas no banco de dados.
