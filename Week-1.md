@@ -7,5 +7,5 @@ Date: 22/03/2023
 | Developer   |  Tasks                          |
 |:-----------:|:-------------------------------:|
 | Reissel     |  Names and acronym recognition  |
-| Bianca      |  URLs and email identification  |   
-| João        |  CPF/CNPJ and Laws localization | 
+| Bianca      |  CPF/CNPJ, URLs and email identification  |   
+| João        |  Laws localization | 
