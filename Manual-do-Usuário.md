@@ -63,5 +63,6 @@ Recebe um arquivo .csv e processa usando o algoritmo de identificação de entid
 `/execute/law`
 
 Recebe um arquivo .csv e processa e reconhece entidades da legislaçâo brasileira utilizando regex, após a identidicaçâo da lei existe um processamento de scraping na api de leis do planalto, coletando e enriquecendo informaçôes acerca da lei, com isso o banco de dados é populado com as entidades encontradas, retornando como resposta o total de entidades salvas no banco de dados.
+
 Observaçâo: no caso em que a entidade for uma lei, o campo content no banco de dados será um dumb de um json com as informações de enriquecimento para o modelo.
 
