@@ -59,3 +59,8 @@ Recebe um arquivo .csv e processa usando o algoritmo de identificação de entid
 `/execute/regex`
 
 Recebe um arquivo .csv e processa usando o algoritmo de identificação de entidades para url, e-mail, CPF e CNPJ, populando o banco de dados com as entidades encontradas, retornando como resposta o total de entidades salvas no banco de dados.
+
+`/execute/law`
+
+Recebe um arquivo .csv e processa e reconhece entidades da legislaçâo brasileira utilizando regex, após a identidicaçâo da lei existe um processamento de scraping na api de leis do planalto, coletando e enriquecendo informaçôes acerca da lei, com isso o banco de dados é populado com as entidades encontradas, retornando como resposta o total de entidades salvas no banco de dados.
+
