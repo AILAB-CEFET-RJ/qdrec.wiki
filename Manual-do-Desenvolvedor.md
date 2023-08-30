@@ -12,7 +12,7 @@ Este projeto possui uma API feita em Python com FastAPI que se conecta à um ban
 
 Para executar as dependências rode o comando `docker-compose up -d` na raiz do projeto para disponibilizar a base de dados.
 
-Para instalar as bibliotecas usadas no projeto execute o comando `pip install pipenv`. Após finalizada a instalação das bibliotecas, execute o comando `pipenv shell` para utilizar o ambiente virtual criado.
+Para instalar as bibliotecas usadas no projeto execute o comando `pipenv install`. Após finalizada a instalação das bibliotecas, execute o comando `pipenv shell` para utilizar o ambiente virtual criado.
 
 Após o banco de dados estar disponível, execute o comando `uvicorn main:app --reload` dentro do ambiente virutal para iniciar o servidor da API.
 
