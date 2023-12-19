@@ -1,1 +1,5 @@
-## Orientações para configurar o projeto no servidor remoto e executá-lo
+## Resumo da aplicação
+
+### Configuração
+
+### Como executar
