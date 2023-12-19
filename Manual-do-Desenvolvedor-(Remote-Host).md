@@ -1,0 +1,1 @@
+## Orientações para configurar o projeto no servidor remoto e executá-lo
