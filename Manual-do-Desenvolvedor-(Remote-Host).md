@@ -1,9 +1,9 @@
 ## 1. Introdução
 Nesse Manual, será abordado sobre todo o processo de configuração para conseguir executar o projeto do Querido diário em um servidor remoto. Inicialmente, o projeto do Querido diário focou em realizar um desenvolvimento em um host local, porém, agora o Querido diário pode ser executado por um servidor remoto. Com isso, dois pontos principais valem ser ressaltados sobre a diferença da aplicação no localhost e no servidor remoto.
 
-(i) O Docker na aplicação local possui o intuito principal de criar, por meio de um docker compose, Postgres e Pgadmin locais que possam ser populados. Porém, para o servidor remoto há uma conta Postgres vinculada (caso não haja, procurar um responsável para criar), não havendo mais a necessidade de utilizar o Docker. Dessa maneira, torna-se mais simples apenas conectar no banco Psql do servidor e acessar as informações disponíveis.
+- O Docker na aplicação local possui o intuito principal de criar, por meio de um docker compose, Postgres e Pgadmin locais que possam ser populados. Porém, para o servidor remoto há uma conta Postgres vinculada (caso não haja, procurar um responsável para criar), não havendo mais a necessidade de utilizar o Docker. Dessa maneira, torna-se mais simples apenas conectar no banco Psql do servidor e acessar as informações disponíveis.
 
-(ii) o Pipenv não foi utilizado na aplicação para criar um ambiente virtual com a versão 3.9.12 do Python e as dependências necessárias. Para substituir o Pipenv, é criado um ambiente virtual utilizando Anaconda para poder instalar as dependências presentes em um arquivo requirements.txt.
+- o Pipenv não foi utilizado na aplicação para criar um ambiente virtual com a versão 3.9.12 do Python e as dependências necessárias. Para substituir o Pipenv, é criado um ambiente virtual utilizando Anaconda para poder instalar as dependências presentes em um arquivo requirements.txt.
 Obs: A aplicação do Querido diário ja foi configurada no servidor remoto do CEFET/RJ e pode ser executado. O acesso ao servidor remoto é feito por SSH e necessita da porta específica, do login e senha para acessá-lo, cujos podem ser providenciados por um responsável pelo servidor. Todavia, o intuito desse Manual serve para orientar futuros desenvolvedores a conseguir configurar uma nova versão desde o início, caso não tenham acesso ao servidor remoto em que já haja a aplicação. 
 
 ## 2. Como Configurar
@@ -26,12 +26,15 @@ Para se conectar ao banco Psql e acessar as informações via Query manualmente,
 
 Para a aplicação, a conexão ao banco Psql para realizar o preenchimento das tabelas é feita utilizando a biblioteca SQLAlchemy. Dessa forma, é utilizada uma URL presente no arquivo `connection.py`. Nessa URL, são destacados alguns parâmetros:
 
-`user` = nome de usuário utilizado para acessar o servidor remoto.
-`password` = senha utilizada para acessar o servidor remoto.
-`localhost` = host em que será feita a conexão (Como o psql já está nesse servidor, é utilizado o localhost mesmo).
-`NomeDatabase` = nome do Database criado no psql para ser conectado.
+- `user` = nome de usuário utilizado para acessar o servidor remoto.
 
- Com isso, conclui-se as configurações do banco Psql e a conexão da aplicação a ele. Para mais informações sobre essa conexão do SQLAlchemy ao banco Psql com a URL, acesse: https://docs.sqlalchemy.org/en/20/core/connections.html.
+- `password` = senha utilizada para acessar o servidor remoto.
+
+- `localhost` = host em que será feita a conexão (Como o psql já está nesse servidor, é utilizado o localhost mesmo).
+
+- `NomeDatabase` = nome do Database criado no psql para ser conectado.
+
+Com isso, conclui-se as configurações do banco Psql e a conexão da aplicação a ele. Para mais informações sobre essa conexão do SQLAlchemy ao banco Psql com a URL, acesse: https://docs.sqlalchemy.org/en/20/core/connections.html.
 
 ### 2.4. Acesso à API
 Este projeto possui uma API feita em Python com FastAPI que se conecta à um banco de dados para armazenar metadados de entradas do Diário Oficial e dados processados em cima dessa entrada. Mais informações sobre FastAPI podem ser acessadas em: https://devdocs.io/fastapi/. 
@@ -48,17 +51,25 @@ Como mencionado anteriormente, as dependências que serão utilizadas na aplica�
 Dessa forma, utiliza-se a ferramenta Anaconda para criar um ambiente virtual específico para trabalhar com a linguagem de programação Python na versão 3.9.12. Primeiramente, abaixo há um passo a passo das etapas para instalar o Anaconda no servidor remoto:
 
 1. Acesse o site https://www.anaconda.com/download e ao final da página, copie o endereço da primeira opção de Instalação no Linux (64-Bit (x86) Installer).
+
 2. Abra o terminal do servidor remoto e escreva o comando wget junto ao endereço que foi copiado anteriormente. Assim, será baixado no diretório remoto o instalador do Anaconda. 
+
 3. Após baixar o instalador, irá ser originado um Arquivo.sh relacionado ao instalador do Anaconda (Por exemplo: `Anaconda3-2023.09-0-Linux-x86_64`). Com isso, será possível realizar a instalação, porém, primeiro é necessário rodar o comando `chmod +x Arquivo.sh` para permitir acesso ao arquivo e em seguida utilize o comando `./Arquivo.sh` para começar o processo de instalação do Anaconda. 
+
 4. Aperte ENTER e continue apertando até aparecer no terminal se você aceita os termos de licença, então escreva `yes`. Em seguida, aperte ENTER novamente para iniciar a instalação no diretório desejado. Com o fim da instalação, escreva `yes` novamente. 
+
 5. Com isso, é ao conectar no Anaconda, o usuário é direcionado automaticamente para o ambiente virtual `base`. Para sair basta escrever o comando `conda deactivate`. Para acessar novamente o ambiente Anaconda, basta escrever o comando `bash`. Para mais dúvidas relacionados aos comandos do Anaconda, utilize o comando `conda -h`.
 
 Caso haja dúvidas relacionadas à instalação, consultar o video: https://www.youtube.com/watch?v=AshsPB3KT-E.
 
 Após ter sido realizada a instalação do Anaconda no servidor remoto, o próximo passo é realizar a configuração do ambiente virtual Python 3.9.12:
+
 1. Utilize o comando `bash` para acessar o ambiente do Anaconda. Em seguida, há a possibilidade de observar quais ambientes virtuais há no Anaconda do servidor remoto utilizando o comando `conda env list’. Inicialmente haverá apenas o ambiente virtual `base`, que é criado por default ao instalar o Anaconda.
+
 2. Em seguida, crie o ambiente virtual na versão específica do Python com o comando `conda create -n NomeDoAmbienteVirtual python=3.9.12`. Obs: Desse comando, ajuste apenas o `NomeDoAmbienteVirtual` para o nome que desejar. Após a instalação dos pacotes do Python nesse ambiente virtual novo, escreva `y` para proceder. Dessa maneira, o ambiente terá sido criado e poderá ser observado quando o comando `conda env list` for utilizado.
-3. Conecte no ambiente virtual novo criado como o comando `conda activate NomeDoAmbienteVirtual` e se entrar no CMD do python, escreva `quit()`.
+
+3. Conecte no ambiente virtual novo criado como o comando `conda activate NomeDoAmbienteVirtual` e, caso entre no CMD do python, escreva `quit()`.
+
 4. Já no ambiente virtual novo, para instalar as dependências que serão utilizadas na aplicação, acesse o caminho do diretório referente à aplicação que foi adicionada no servidor remoto (Mesmo local em que estiver o requirements.txt). Em seguida, rode o comando `pip install -r requirements.txt`. Dessa maneira, todas as dependências terão sido instaladas devidamente de acordo com a versão do Python 3.9.12 que foi utilizada no projeto. 
 
 Caso haja dúvidas relacionadas à configuração do ambiente virtual Python criado, consultar o video: https://www.youtube.com/watch?v=uFjHs_wTUIQ.
@@ -81,6 +92,6 @@ Sendo assim, para executar o levantamento da API após as configurações desenv
 
 - O comando `nohup` faz parte do Linux e não do FastAPI, servindo apenas para não derrubar a aplicação após o terminal ser fechado pelo desenvolvedor. Caso o servidor remoto seja reiniciado, é necessário realizar o passo a passo novamente. Uma melhoria seria reiniciar a aplicação quando o servidor remoto fosse reiniciado para não ter que repetir todo o processo novamente.
 
-- `uvicorn main:app –reload --host 0.0.0.0 –port 8002’ serve para levantar uma aplicação com o FastAPI, de acordo com o arquivo `main.py`. Por default, possui os valores –host 0.0.0.0 e –port 8000, porém nesse servidor remoto necessita-se especificar a porta a ser acessada (como mencionado nas configurações anteriormente), nesse caso sendo a porta 8002. É diferente da aplicação pelo Local Host (Manual do Desenvolvedor (Local Host) que podia ter a API levantada apenas com o comando `uvicorn main:app –reload`.
+- `uvicorn main:app –reload --host 0.0.0.0 –port 8002` serve para levantar uma aplicação com o FastAPI, de acordo com o arquivo `main.py`. Por default, possui os valores –host 0.0.0.0 e –port 8000, porém nesse servidor remoto necessita-se especificar a porta a ser acessada (como mencionado nas configurações anteriormente), nesse caso sendo a porta 8002. É diferente da aplicação pelo Local Host (Manual do Desenvolvedor (Local Host) que podia ter a API levantada apenas com o comando `uvicorn main:app –reload`.
 
 Com isso, encerra-se a etapa de configurações realizadas e passo a passo para levantar a API. Para realizar os comandos \GET e \POST, pode-se utilizar do guia e comandos apresentados no Tópico de “Manual do Usuário”.
