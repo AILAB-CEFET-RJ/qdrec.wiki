@@ -1,6 +1,6 @@
 ## Como utilizar
 
-Esse projeto é uma API que possui rotas para a manipulação de dados dentro de um banco de dados que armazena metadados da entrada do Diário Oficial, de entidades encontradas e de vetores de recomendação extraídos dessa entrada.
+Esse projeto é uma API que possui rotas para a manipulação de dados dentro de um banco de dados que armazena metadados da entrada do Diário Oficial, de entidades encontradas e de vetores de recomendação extraídos dessa entrada. Um framework gratuito em que podem ser realizadas as requisições é o `Insomnia`, o qual é possível apenas utilizar o endereço destinado, selecionar a opção de \GET ou \POST e adicionar o `name = file` e o arquivo csv/excel a ser processado.
 
 ## Rotas
 
