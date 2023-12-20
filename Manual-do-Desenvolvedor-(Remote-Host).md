@@ -10,7 +10,7 @@ Obs: A aplicação do Querido diário ja foi configurada no servidor remoto do C
 ### 2.1. Conexão remota por SSH
 O primeiro passo a ser realizado é a conexão SSH ao servidor remoto disponibilizado por meio do CMD Ubuntu. Para isso, é necessário que haja a instalação do WSL Ubuntu e a conexão é feita ao servidor sem interface gráfica. Sem interface gráfica torna-se mais complexo observar os projetos intrínsecos ao servidor remoto, porém há outras formas de acessá-lo. Lembrando que ainda se trata de um ambiente com sistema Operacional Linux.
 
-Uma boa forma de acessar o servidor com visualização gráfica (que foi utilizada nesse processo) é por meio do Visual Studio Code (VSCode). Nele, é possível fazer a conexão remota SSH e ver todos os arquivos existentes no diretório conectado e adicionar a aplicação mais facilmente. Para usar esse artifício, é necessário instalar a Extensão `Remote SSH` pelo VSCode. Com a instalação feita, a conexão pode ser feita no canto inferior esquerdo, no botão azul. Com isso, no topo da tela, basta selecionar a opção `Connect to Host... Remote SSH` e adicionar o endereço do servidor remoto. Depois disso, será solicitada a senha para acessar e o diretório que será acessado. 
+Uma boa forma de acessar o servidor com visualização gráfica (que foi utilizada nesse processo) é por meio do Visual Studio Code (VSCode). Nele, é possível fazer a conexão remota SSH e ver todos os arquivos existentes no diretório conectado e adicionar a aplicação mais facilmente. Para usar esse artifício, é necessário instalar a Extensão `Remote SSH` pelo VSCode. Com a instalação feita, a conexão pode ser feita no canto inferior esquerdo, no botão azul “Open a Remote Window”. Com isso, no topo da tela, basta selecionar a opção `Connect to Host... Remote SSH` e adicionar o endereço do servidor remoto. Depois disso, será solicitada a senha para acessar, insira-a e abra a aba “Explorer” à esquerda e clique em “Open Folder” e selecione o diretório desejado (normalmente é /home/...), inserindo novamente a senha.
 
 Caso haja dúvidas sobre a utilização do VSCode e Remote SSH, a documentação pode ser de grande ajuda no link https://code.visualstudio.com/docs/remote/ssh.
 
@@ -66,3 +66,21 @@ Caso haja dúvidas relacionadas à configuração do ambiente virtual Python cri
 Após a instalação do Anaconda e configuração do ambiente virtual, junto à instalação das dependências necessárias, é possível ser feita a execução do projeto. Lembrando que o projeto sempre deve ser executado dentro do ambiente virtual criado no Anaconda, pois apenas nele há a versão correta do Python e todas as dependências necessárias.
 
 ## 3. Como executar
+
+Para executar a aplicação, primeiramente é necessário fazer o levantamento da API que permitirá aos usuários externos fazerem as requisições desejadas. Todos os comandos \GET e \POST podem ser utilizados da mesma forma que descritos no Manual do Usuário, a única diferença consiste na URL em que serão feitas as requisições, pois será necessário o endereço do servidor remoto e a porta em que foi disponibilizado acesso para usuários externos ao servidor. 
+
+Sendo assim, para executar o levantamento da API após as configurações desenvolvidas nas etapas anteriores no Querido Diário, siga o passo a passo: 
+
+1. Conecte no servidor remoto por SSH com o VSCode. No caso do Querido Diário do CEFET/RJ, pode ser acessado no diretório /home/queridodiário.
+
+2. Após conectado no servidor remoto, abra o Terminal e escreva o comanda `bash` para acessar o ambiente Anaconda. Normalmente, o usuário é conectado diretamente ao ambiente virtual `base`. Sendo assim, basta conectar no ambiente virtual com as configurações necessárias (Python 3.9.12), já havendo um existente com nome de python3.9.12. Caso queira ver outros ambientes ou criar um novo, basta olhar a seção de configuração do ambiente virtual descrita previamente. Finalmente, com o comando `conda activate python3.9.12`, conecte-se ao ambiente virtual com a versão correta do Python e as dependências necessárias.
+
+3. Dentro do ambiente virtual certo já existente na máquina, acesse o diretório que possua a pasta com a aplicação e principalmente o arquivo `main.py`.
+
+4.  Finalmente, a API pode ser levantada com o comando `nohup uvicorn main:app --reload --host 0.0.0.0 –port 8002’. Vale mencionar alguns pontos:
+
+- O comando `nohup` faz parte do Linux e não do FastAPI, servindo apenas para não derrubar a aplicação após o terminal ser fechado pelo desenvolvedor. Caso o servidor remoto seja reiniciado, é necessário realizar o passo a passo novamente. Uma melhoria seria reiniciar a aplicação quando o servidor remoto fosse reiniciado para não ter que repetir todo o processo novamente.
+
+- `uvicorn main:app –reload --host 0.0.0.0 –port 8002’ serve para levantar uma aplicação com o FastAPI, de acordo com o arquivo `main.py`. Por default, possui os valores –host 0.0.0.0 e –port 8000, porém nesse servidor remoto necessita-se especificar a porta a ser acessada (como mencionado nas configurações anteriormente), nesse caso sendo a porta 8002. É diferente da aplicação pelo Local Host (Manual do Desenvolvedor (Local Host) que podia ter a API levantada apenas com o comando `uvicorn main:app –reload`.
+
+Com isso, encerra-se a etapa de configurações realizadas e passo a passo para levantar a API. Para realizar os comandos \GET e \POST, pode-se utilizar do guia e comandos apresentados no Tópico de “Manual do Usuário”.
