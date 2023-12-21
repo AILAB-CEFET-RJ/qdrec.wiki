@@ -4,22 +4,25 @@ Nesse Manual, será abordado sobre todo o processo de configuração para conseg
 - O Docker na aplicação local possui o intuito principal de criar, por meio de um docker compose, Postgres e Pgadmin locais que possam ser populados. Porém, para o servidor remoto há uma conta Postgres vinculada (caso não haja, procurar um responsável para criar), não havendo mais a necessidade de utilizar o Docker. Dessa maneira, torna-se mais simples apenas conectar no banco Psql do servidor e acessar as informações disponíveis.
 
 - o Pipenv não foi utilizado na aplicação para criar um ambiente virtual com a versão 3.9.12 do Python e as dependências necessárias. Para substituir o Pipenv, é criado um ambiente virtual utilizando Anaconda para poder instalar as dependências presentes em um arquivo requirements.txt.
-Obs: A aplicação do Querido diário ja foi configurada no servidor remoto do CEFET/RJ e pode ser executado. O acesso ao servidor remoto é feito por SSH e necessita da porta específica, do login e senha para acessá-lo, cujos podem ser providenciados por um responsável pelo servidor. Todavia, o intuito desse Manual serve para orientar futuros desenvolvedores a conseguir configurar uma nova versão desde o início, caso não tenham acesso ao servidor remoto em que já haja a aplicação. 
 
-## 2. Como Configurar
-### 2.1. Conexão remota por SSH
+Obs: A aplicação do Querido diário ja foi configurada no servidor remoto do CEFET/RJ e pode ser executado. O acesso ao servidor remoto é feito por SSH e necessita da porta específica, do login e senha para acessá-lo, cujos podem ser providenciados por um responsável pelo servidor. Todavia, o intuito desse Manual serve para orientar futuros desenvolvedores a conseguir configurar e executar uma nova versão desde o início, caso não tenham acesso ao servidor remoto em que já haja a aplicação.
+
+## 2.  Como a aplicação funciona 
+
+## 3. Como Configurar
+### 3.1. Conexão remota por SSH
 O primeiro passo a ser realizado é a conexão SSH ao servidor remoto disponibilizado por meio do CMD Ubuntu. Para isso, é necessário que haja a instalação do WSL Ubuntu e a conexão é feita ao servidor sem interface gráfica. Sem interface gráfica torna-se mais complexo observar os projetos intrínsecos ao servidor remoto, porém há outras formas de acessá-lo. Lembrando que ainda se trata de um ambiente com sistema Operacional Linux.
 
 Uma boa forma de acessar o servidor com visualização gráfica (que foi utilizada nesse processo) é por meio do Visual Studio Code (VSCode). Nele, é possível fazer a conexão remota SSH e ver todos os arquivos existentes no diretório conectado e adicionar a aplicação mais facilmente. Para usar esse artifício, é necessário instalar a Extensão `Remote SSH` pelo VSCode. Com a instalação feita, a conexão pode ser feita no canto inferior esquerdo, no botão azul “Open a Remote Window”. Com isso, no topo da tela, basta selecionar a opção `Connect to Host... Remote SSH` e adicionar o endereço do servidor remoto. Depois disso, será solicitada a senha para acessar, insira-a e abra a aba “Explorer” à esquerda e clique em “Open Folder” e selecione o diretório desejado (normalmente é /home/...), inserindo novamente a senha.
 
 Caso haja dúvidas sobre a utilização do VSCode e Remote SSH, a documentação pode ser de grande ajuda no link https://code.visualstudio.com/docs/remote/ssh.
 
-### 2.2. Adição da aplicação
+### 3.2. Adição da aplicação
 Para adicionar a aplicação no servidor remoto, primeiro é necessário instalá-la através deste repositório do Github. A aplicação está na Branch `qdrec-remoteserver` e pode ser instalada para um arquivo .zip, extraindo o conteúdo para uma pasta na máquina local. A Branch `qdrec-remoteserver` é uma ramificação da aplicação principal (local), não apresentando os arquivos Docker e Pipenv.
 
 Com o VSCode conectado ao servidor remoto SSH, é possível simplesmente arrastar a pasta para o diretório do servidor remoto no VSCode, do lado direito. Dessa forma, a aplicação será devidamente adicionada ao diretório do servidor remoto conectado e poderá ser trabalhada por lá.
 
-### 2.3. Configuração e Conexão da Aplicação ao Banco Psql
+### 3.3. Configuração e Conexão da Aplicação ao Banco Psql
 Nessa etapa, como mencionado anteriormente, é necessário haver uma conta Psql com Database criado no servidor remoto para adicionar os dados obtidos com a aplicação desenvolvida e poder acessar as informações adicionadas.
 
 Para se conectar ao banco Psql e acessar as informações via Query manualmente, basta escrever no CMD o comando `psql` e automaticamente haverá a conexão. Com isso, é necessário utilizar um script para criar todas as tabelas necessárias para o funcionamento correto do projeto. Sendo assim, após realizar a conexão com o comando `psql`, basta copiar todo o conteúdo do arquivo `create_tables.sql` e pressionar Enter. Assim, o banco Psql estará devidamente configurado e pode fazer buscas via Query. Caso queira sair do CMD do Psql, basta escrever o comando `quit`. Se houver dúvidas relacionadas ao Psql, escreva o comando `help`.
@@ -36,7 +39,7 @@ Para a aplicação, a conexão ao banco Psql para realizar o preenchimento das t
 
 Com isso, conclui-se as configurações do banco Psql e a conexão da aplicação a ele. Para mais informações sobre essa conexão do SQLAlchemy ao banco Psql com a URL, acesse: https://docs.sqlalchemy.org/en/20/core/connections.html.
 
-### 2.4. Acesso à API
+### 3.4. Acesso à API
 Este projeto possui uma API feita em Python com FastAPI que se conecta à um banco de dados para armazenar metadados de entradas do Diário Oficial e dados processados em cima dessa entrada. Mais informações sobre FastAPI podem ser acessadas em: https://devdocs.io/fastapi/. 
 
 Obs: Essa seção servirá como orientação ao desenvolvedor sobre como as requisições devem ser acessadas quando trabalhadas em servidor remoto com uma API. A instalação de todas as dependências, incluindo a FastAPI será realizada na próxima seção.
@@ -45,7 +48,7 @@ De forma local, a API é simplesmente acessada pelo próprio navegador Web do lo
 
 Sendo assim, a intenção nesse momento é conseguir fazer as requisições \GET e \POST pela própria máquina local do usuário e, com isso, executar a aplicação no servidor remoto e popular/acessar o banco de dados nele. Logo, para esse intuito, é necessário que um responsável pelo servidor disponibilize uma porta para ser aberta e, com a API levantada nessa porta, permitir aos usuários externos ao servidor realizarem as requisições \GET e \POST. Como exemplo, a aplicação atual do Querido diário levantou a API na porta 8002, ou seja, essa porta precisou ter sido disponibilizada para acesso externamente por um responsável do servidor.
 
-### 2.5. Configuração e Instalação do Conda e das dependências
+### 3.5. Configuração e Instalação do Conda e das dependências
 Como mencionado anteriormente, as dependências que serão utilizadas na aplicação serão todas instaladas conforme um arquivo requirements.txt. A questão principal é que a aplicação foi toda desenvolvida com o Python na versão 3.9.12. Sendo assim, as dependências necessitam ser instaladas em um ambiente virtual que estejam disponíveis nas mesmas condições da versão do projeto. Versões do Python abaixo da versão 3.9.12 podem causar conflitos de versões e consequentemente não serem devidamente instaladas para funcionamento da aplicação.
 
 Dessa forma, utiliza-se a ferramenta Anaconda para criar um ambiente virtual específico para trabalhar com a linguagem de programação Python na versão 3.9.12. Primeiramente, abaixo há um passo a passo das etapas para instalar o Anaconda no servidor remoto:
@@ -76,7 +79,7 @@ Caso haja dúvidas relacionadas à configuração do ambiente virtual Python cri
 
 Após a instalação do Anaconda e configuração do ambiente virtual, junto à instalação das dependências necessárias, é possível ser feita a execução do projeto. Lembrando que o projeto sempre deve ser executado dentro do ambiente virtual criado no Anaconda, pois apenas nele há a versão correta do Python e todas as dependências necessárias.
 
-## 3. Como executar
+## 4. Como executar
 
 Para executar a aplicação, primeiramente é necessário fazer o levantamento da API que permitirá aos usuários externos fazerem as requisições desejadas. Todos os comandos \GET e \POST podem ser utilizados da mesma forma que descritos no Manual do Usuário, a única diferença consiste na URL em que serão feitas as requisições, pois será necessário o endereço do servidor remoto e a porta em que foi disponibilizado acesso para usuários externos ao servidor. 
 
@@ -84,7 +87,7 @@ Sendo assim, para executar o levantamento da API após as configurações desenv
 
 1. Conecte no servidor remoto por SSH com o VSCode. No caso do Querido Diário do CEFET/RJ, pode ser acessado no diretório /home/queridodiário.
 
-2. Após conectado no servidor remoto, abra o Terminal e escreva o comanda `bash` para acessar o ambiente Anaconda. Normalmente, o usuário é conectado diretamente ao ambiente virtual `base`. Sendo assim, basta conectar no ambiente virtual com as configurações necessárias (Python 3.9.12), já havendo um existente com nome de python3.9.12. Caso queira ver outros ambientes ou criar um novo, basta olhar a seção de configuração do ambiente virtual descrita previamente. Finalmente, com o comando `conda activate python3.9.12`, conecte-se ao ambiente virtual com a versão correta do Python e as dependências necessárias.
+2. Após conectado no servidor remoto, abra o Terminal e escreva o comanda `bash` para acessar o ambiente Anaconda. Normalmente, o usuário é conectado diretamente ao ambiente virtual `base`. Sendo assim, basta conectar no ambiente virtual com as configurações necessárias (Python 3.9.12), já havendo um existente com nome de `python3.9.12`. Caso queira ver outros ambientes ou criar um novo, basta olhar a seção de configuração do ambiente virtual descrita previamente. Finalmente, com o comando `conda activate python3.9.12`, conecte-se ao ambiente virtual com a versão correta do Python e as dependências necessárias.
 
 3. Dentro do ambiente virtual certo já existente na máquina, acesse o diretório que possua a pasta com a aplicação e principalmente o arquivo `main.py`.
 
